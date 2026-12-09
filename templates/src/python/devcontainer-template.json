@@ -1,0 +1,21 @@
+{
+  "id": "python",
+  "version": "1.0.0",
+  "name": "Python (Claude sandbox)",
+  "description": "Python with pip/pipx, plus the Claude Code sandbox.",
+  "options": {
+    "pythonVersion": {
+      "type": "string",
+      "description": "Python version:",
+      "proposals": [
+        "3.14",
+        "3.13"
+      ],
+      "default": "3.14"
+    }
+  },
+  "documentationURL": "https://github.com/Garys-Apps/devcontainers/tree/main/templates/src/python",
+  "platforms": [
+    "Any"
+  ]
+}

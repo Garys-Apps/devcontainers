@@ -1,0 +1,21 @@
+{
+  "id": "java",
+  "version": "1.0.0",
+  "name": "Java (Claude sandbox)",
+  "description": "Temurin JDK with Gradle/Maven via project wrappers, plus the Claude Code sandbox.",
+  "options": {
+    "jdkVersion": {
+      "type": "string",
+      "description": "Temurin JDK version:",
+      "proposals": [
+        "25",
+        "21"
+      ],
+      "default": "25"
+    }
+  },
+  "documentationURL": "https://github.com/Garys-Apps/devcontainers/tree/main/templates/src/java",
+  "platforms": [
+    "Any"
+  ]
+}

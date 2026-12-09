@@ -1,0 +1,38 @@
+# Publishes to GHCR whatever versions in devcontainer-feature.json /
+# devcontainer-template.json aren't published yet; bump a version to release it.
+name: Release
+on:
+  workflow_run:
+    workflows: [Test]
+    branches: [main]
+    types: [completed]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+
+      # The action can't publish features and templates in one step.
+      - name: Publish features
+        uses: devcontainers/action@v1
+        with:
+          publish-features: "true"
+          base-path-to-features: ./features/src
+          features-namespace: garys-apps/devcontainers/features
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish templates
+        uses: devcontainers/action@v1
+        with:
+          publish-templates: "true"
+          base-path-to-templates: ./templates/src
+          templates-namespace: garys-apps/devcontainers/templates
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

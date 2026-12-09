@@ -1,0 +1,22 @@
+{
+  "id": "terraform",
+  "version": "1.0.0",
+  "name": "Terraform / AWS (Claude sandbox)",
+  "description": "Terraform, tflint and AWS CLI, plus the Claude Code sandbox. AWS access is limited to common service endpoints in one region.",
+  "options": {
+    "awsRegion": {
+      "type": "string",
+      "description": "AWS region whose endpoints the firewall allows:",
+      "proposals": [
+        "eu-west-2",
+        "eu-west-1",
+        "us-east-1"
+      ],
+      "default": "eu-west-2"
+    }
+  },
+  "documentationURL": "https://github.com/Garys-Apps/devcontainers/tree/main/templates/src/terraform",
+  "platforms": [
+    "Any"
+  ]
+}

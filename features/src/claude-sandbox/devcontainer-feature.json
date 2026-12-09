@@ -1,0 +1,45 @@
+{
+  "id": "claude-sandbox",
+  "version": "1.0.0",
+  "name": "Claude Code sandbox",
+  "description": "Claude Code with an outbound firewall allowlist and an isolated config volume, so the agent can run unattended without reaching the host or the open internet.",
+  "documentationURL": "https://github.com/Garys-Apps/devcontainers/tree/main/features/src/claude-sandbox",
+  "options": {
+    "allowedDomains": {
+      "type": "string",
+      "default": "",
+      "description": "Comma-separated extra domains to allow through the firewall (e.g. package registries for the project's language)."
+    },
+    "firewall": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable the outbound firewall. Only disable for debugging."
+    },
+    "claudeCodeVersion": {
+      "type": "string",
+      "default": "latest",
+      "proposals": ["latest", "stable"],
+      "description": "@anthropic-ai/claude-code npm version or dist-tag."
+    }
+  },
+  "dependsOn": {
+    "ghcr.io/devcontainers/features/node:1": {}
+  },
+  "capAdd": ["NET_ADMIN", "NET_RAW"],
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/claude-config"
+  },
+  "mounts": [
+    {
+      "source": "claude-config-${devcontainerId}",
+      "target": "/claude-config",
+      "type": "volume"
+    }
+  ],
+  "postStartCommand": "sudo /usr/local/share/claude-sandbox/init-firewall.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": ["anthropic.claude-code"]
+    }
+  }
+}

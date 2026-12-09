@@ -1,0 +1,16 @@
+{
+  "name": "Node",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:${templateOption:nodeVersion}-trixie",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/garys-apps/devcontainers/features/claude-sandbox:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode"
+      ]
+    }
+  }
+}

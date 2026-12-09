@@ -1,0 +1,14 @@
+{
+  "extra-domains": {
+    "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+    "features": {
+      "claude-sandbox": { "allowedDomains": "pypi.org, example.org" }
+    }
+  },
+  "firewall-off": {
+    "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+    "features": {
+      "claude-sandbox": { "firewall": false }
+    }
+  }
+}

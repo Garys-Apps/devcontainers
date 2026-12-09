@@ -1,0 +1,25 @@
+{
+  "name": "Terraform",
+  "image": "mcr.microsoft.com/devcontainers/base:trixie",
+  "features": {
+    "ghcr.io/devcontainers/features/terraform:1": {
+      "installTFsec": false,
+      "installTerraformDocs": false
+    },
+    "ghcr.io/devcontainers/features/aws-cli:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/garys-apps/devcontainers/features/claude-sandbox:1": {
+      "allowedDomains": "registry.terraform.io,releases.hashicorp.com,checkpoint-api.hashicorp.com,sts.amazonaws.com,iam.amazonaws.com,sts.${templateOption:awsRegion}.amazonaws.com,s3.${templateOption:awsRegion}.amazonaws.com,dynamodb.${templateOption:awsRegion}.amazonaws.com,ec2.${templateOption:awsRegion}.amazonaws.com,ecs.${templateOption:awsRegion}.amazonaws.com,ecr.${templateOption:awsRegion}.amazonaws.com,api.ecr.${templateOption:awsRegion}.amazonaws.com,lambda.${templateOption:awsRegion}.amazonaws.com,logs.${templateOption:awsRegion}.amazonaws.com,rds.${templateOption:awsRegion}.amazonaws.com,kms.${templateOption:awsRegion}.amazonaws.com,secretsmanager.${templateOption:awsRegion}.amazonaws.com,ssm.${templateOption:awsRegion}.amazonaws.com,sqs.${templateOption:awsRegion}.amazonaws.com,sns.${templateOption:awsRegion}.amazonaws.com,elasticloadbalancing.${templateOption:awsRegion}.amazonaws.com,cloudformation.${templateOption:awsRegion}.amazonaws.com,oidc.${templateOption:awsRegion}.amazonaws.com,portal.sso.${templateOption:awsRegion}.amazonaws.com"
+    }
+  },
+  "containerEnv": {
+    "AWS_REGION": "${templateOption:awsRegion}"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "hashicorp.terraform"
+      ]
+    }
+  }
+}

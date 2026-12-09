@@ -1,0 +1,21 @@
+{
+  "id": "node",
+  "version": "1.0.0",
+  "name": "Node / TypeScript (Claude sandbox)",
+  "description": "Node LTS with TypeScript tooling, plus the Claude Code sandbox.",
+  "options": {
+    "nodeVersion": {
+      "type": "string",
+      "description": "Node version:",
+      "proposals": [
+        "24",
+        "22"
+      ],
+      "default": "24"
+    }
+  },
+  "documentationURL": "https://github.com/Garys-Apps/devcontainers/tree/main/templates/src/node",
+  "platforms": [
+    "Any"
+  ]
+}

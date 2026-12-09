@@ -1,0 +1,29 @@
+{
+  "name": "Java",
+  "image": "mcr.microsoft.com/devcontainers/base:trixie",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "${templateOption:jdkVersion}",
+      "jdkDistro": "tem",
+      "installGradle": false,
+      "installMaven": false
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/garys-apps/devcontainers/features/claude-sandbox:1": {
+      "allowedDomains": "start.spring.io,repo.maven.apache.org,repo1.maven.org,plugins.gradle.org,plugins-artifacts.gradle.org,services.gradle.org,downloads.gradle.org"
+    }
+  },
+  "mounts": [
+    "source=gradle-cache-${devcontainerId},target=/home/vscode/.gradle,type=volume",
+    "source=maven-cache-${devcontainerId},target=/home/vscode/.m2,type=volume"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "vscjava.vscode-gradle",
+        "vmware.vscode-spring-boot"
+      ]
+    }
+  }
+}
