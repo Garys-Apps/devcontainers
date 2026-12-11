@@ -45,6 +45,8 @@ if [ "$REMOTE_USER" != "root" ]; then
   chmod 0440 /etc/sudoers.d/claude-sandbox
 fi
 
-# Docker seeds an empty named volume from the image directory, ownership included.
+# Docker seeds an empty named volume from the image directory, mode included.
+# World-writable because the CLI later remaps the remote user to the host's UID
+# and only re-chowns their home.
 mkdir -p /claude-config
-chown "$REMOTE_USER": /claude-config
+chmod 1777 /claude-config

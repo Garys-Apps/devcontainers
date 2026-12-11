@@ -1,6 +1,6 @@
 {
   "id": "claude-sandbox",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "Claude Code sandbox",
   "description": "Claude Code with an outbound firewall allowlist and an isolated config volume, so the agent can run unattended without reaching the host or the open internet.",
   "documentationURL": "https://github.com/Garys-Apps/devcontainers/tree/main/features/src/claude-sandbox",
